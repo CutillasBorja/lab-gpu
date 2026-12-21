@@ -1,0 +1,31 @@
+#!/bin/bash
+
+#SBATCH --job-name=kmers-gpu
+#SBATCH --partition=hpc-bio-bohr-excl
+#SBATCH --chdir=/home/alumno03/lab-gpu
+#SBATCH --ntasks=1
+#SBATCH --output=kmers_gpu_%j.out
+#SBATCH --error=kmers_gpu_%j.err
+
+echo "JobID: $SLURM_JOB_ID"
+echo "Nodo: $(hostname)"
+echo "Directorio: $(pwd)"
+echo "Fecha: $(date)"
+
+nvidia-smi --query-gpu=name,memory.used,memory.total,utilization.gpu --format=csv,noheader
+
+module load anaconda/2025.06
+module load cuda/12.3
+
+for PARAMS in "300 1000 1" "3000 1000 0" "300 10000 0"; do
+	read -r N LENGTH RUN_CPU <<< "$PARAMS"
+	echo ""
+
+	echo "Ejecutando k-mers con N=$N, LENGTH=$LENGTH, RUN_CPU=$RUN_CPU"
+
+	ipython ./k-mers-gpu-alumno03.ipynb -- "$N" "$LENGTH" "$RUN_CPU"
+done
+
+module unload cuda/12.3
+module unload anaconda/2025.06
+

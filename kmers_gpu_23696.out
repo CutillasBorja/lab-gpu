@@ -1,0 +1,82 @@
+JobID: 23696
+Nodo: bohr
+Directorio: /home/alumno03/lab-gpu
+Fecha: lun dic 21 19:09:54 CET 2026
+NVIDIA GeForce RTX 2080 Ti, 1 MiB, 11264 MiB, 0 %
+
+Ejecutando k-mers con N=300, LENGTH=1000, RUN_CPU=1
+300 sequences x 1000 bases (KS=[4, 6])
+
+K igual a 4
+numpy k-mer counts             0.145 s
+k-mer matrix: (300, 256)
+
+K igual a 6
+numpy k-mer counts             0.200 s
+k-mer matrix: (300, 4096)
+CuPy device: 0
+
+[CuPy k=4] ¿Igual a kmer_counts (completo)? True
+
+[CuPy k=6] ¿Igual a kmer_counts (completo)? True
+  CuPy CON copia -> GPU: 1.011 ms | CPU: 1.007 ms
+  CuPy SIN copia -> GPU: 0.460 ms | CPU: 0.404 ms
+  % transferencias CPU<->GPU: 54.6%
+PyTorch device: cuda - NVIDIA GeForce RTX 2080 Ti
+
+[PyTorch k=4] ¿Igual a kmer_counts (completo)? True
+
+[PyTorch k=6] ¿Igual a kmer_counts (completo)? True
+  PyTorch CON copia -> 0.887 ms
+  PyTorch SIN copia -> 0.319 ms
+  % transferencias CPU<->GPU: 64.0%
+
+Ejecutando k-mers con N=3000, LENGTH=1000, RUN_CPU=0
+3000 sequences x 1000 bases (KS=[4, 6])
+
+K igual a 4
+numpy k-mer counts omitido para este tamaño (pasa 1 como 3er argumento para forzarlo).
+
+K igual a 6
+numpy k-mer counts omitido para este tamaño (pasa 1 como 3er argumento para forzarlo).
+CuPy device: 0
+
+[CuPy k=4] ¿Igual a kmer_counts (muestra 20x1000)? True
+
+[CuPy k=6] ¿Igual a kmer_counts (muestra 20x1000)? True
+  CuPy CON copia -> GPU: 9.891 ms | CPU: 9.885 ms
+  CuPy SIN copia -> GPU: 2.432 ms | CPU: 1.676 ms
+  % transferencias CPU<->GPU: 75.4%
+PyTorch device: cuda - NVIDIA GeForce RTX 2080 Ti
+
+[PyTorch k=4] ¿Igual a CuPy (completo)? True
+
+[PyTorch k=6] ¿Igual a CuPy (completo)? True
+  PyTorch CON copia -> 10.444 ms
+  PyTorch SIN copia -> 3.239 ms
+  % transferencias CPU<->GPU: 69.0%
+
+Ejecutando k-mers con N=300, LENGTH=10000, RUN_CPU=0
+300 sequences x 10000 bases (KS=[4, 6])
+
+K igual a 4
+numpy k-mer counts omitido para este tamaño (pasa 1 como 3er argumento para forzarlo).
+
+K igual a 6
+numpy k-mer counts omitido para este tamaño (pasa 1 como 3er argumento para forzarlo).
+CuPy device: 0
+
+[CuPy k=4] ¿Igual a kmer_counts (muestra 20x1000)? True
+
+[CuPy k=6] ¿Igual a kmer_counts (muestra 20x1000)? True
+  CuPy CON copia -> GPU: 2.908 ms | CPU: 2.899 ms
+  CuPy SIN copia -> GPU: 1.706 ms | CPU: 1.647 ms
+  % transferencias CPU<->GPU: 41.3%
+PyTorch device: cuda - NVIDIA GeForce RTX 2080 Ti
+
+[PyTorch k=4] ¿Igual a CuPy (completo)? True
+
+[PyTorch k=6] ¿Igual a CuPy (completo)? True
+  PyTorch CON copia -> 3.303 ms
+  PyTorch SIN copia -> 2.564 ms
+  % transferencias CPU<->GPU: 22.4%
