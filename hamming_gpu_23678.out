@@ -1,0 +1,21 @@
+JobID: 23678
+Nodo: bohr
+Directorio: /home/alumno03/lab-gpu
+Fecha: lun dic 21 12:54:01 CET 2026
+NVIDIA GeForce RTX 2080 Ti, 1 MiB, 11264 MiB, 0 %
+Ejecutando con N=1000, LENGTH=10000 , RUN_CPU=0
+1000 sequences x 10000 bases -> 499,500 pairs
+Hamming numpy (CPU) omitido para este tamaño (pasar 1 como tercer argumento si quieres forzarlo).
+CuPy device: 0
+¿Resultado exacto igual a hamming_numpy (muestra 50x50)?: True
+Hamming CuPy (solo GPU): 11.316 ms (0.011316 s)
+PyTorch device: cuda - NVIDIA GeForce RTX 2080 Ti
+¿Resultado exacto igual a hamming_numpy?: omitido (verificado contra CuPy)
+¿Resultado exacto igual a CuPy?: True
+Hamming PyTorch (solo GPU): 10.832 ms (0.010832 s)
+CuPy    CON copia -> GPU: 10.417 ms (0.010417 s) | CPU: 10.409 ms
+CuPy    SIN copia -> GPU: 8.452 ms (0.008452 s) | CPU: 0.684 ms
+PyTorch CON copia ->      9.450 ms (0.009450 s)
+PyTorch SIN copia ->      8.151 ms (0.008151 s)
+
+% del tiempo en transferencias CPU<->GPU -> CuPy: 18.9% | PyTorch: 13.8%

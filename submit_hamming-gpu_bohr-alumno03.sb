@@ -1,0 +1,28 @@
+#!/bin/bash
+#SBATCH --job-name=hamming-gpu
+#SBATCH --partition=hpc-bio-bohr-excl
+#SBATCH --chdir=/home/alumno03/lab-gpu
+#SBATCH --ntasks=1
+#SBATCH --output=hamming_gpu_%j.out
+#SBATCH --error=hamming_gpu_%j.err
+
+N=${1:-1000}
+LENGTH=${2:-10000}
+RUN_CPU=${3:-0}
+
+echo "JobID: $SLURM_JOB_ID"
+echo "Nodo: $(hostname)"
+echo "Directorio: $(pwd)"
+echo "Fecha: $(date)"
+nvidia-smi --query-gpu=name,memory.used,memory.total,utilization.gpu --format=csv,noheader
+echo "Ejecutando con N=$N, LENGTH=$LENGTH , RUN_CPU=$RUN_CPU"
+
+
+module load anaconda/2025.06
+module load cuda/12.3
+
+ipython ./hamming-gpu-alumno03.ipynb -- "$N" "$LENGTH" "$RUN_CPU"
+
+module unload cuda/12.3
+module unload anaconda/2025.06
+
